@@ -1,72 +1,192 @@
-# HealLink - Advanced Healthcare Solutions
+# HealLink
 
-HealLink is a user-friendly Health Risk Predictor and Telemedicine Portal designed to bridge the gap between patients and healthcare providers. It leverages modern web technologies to offer a seamless experience for booking virtual consultations, assessing health risks using AI, and managing medical records securely.
+HealLink is a comprehensive healthcare platform that combines AI-powered disease prediction with secure patient portal functionality. It provides users with intelligent health risk assessments and secure access to medical services.
 
-## Features
+## 🚀 Features
 
-- **Virtual Visit Booking**: Schedule appointments with top specialists easily.
-- **AI-Powered Symptom Analysis**: Get instant assessments of potential health risks based on your symptoms.
-- **Secure Results Display**: Access your lab results and medical history in a secure, encrypted environment.
-- **Comprehensive Specialist Directory**: Connect with experts in:
-  - Cardiology
-  - Neurology
-  - Pediatrics
-  - Immunology
-- **Responsive Design**: Fully optimized for desktops, tablets, and mobile devices.
-- **Modern UI/UX**: A clean, minimalist interface designed for accessibility and trust.
+### 🤖 AI Health Prediction
+- **ML-Powered Disease Prediction**: Advanced ONNX model for accurate disease diagnosis
+- **Intelligent Symptom Processing**: Fuzzy string matching and symptom correction
+- **Risk Assessment**: Severity scoring with Low/Medium/High classifications
+- **Confidence Scoring**: Transparent AI predictions with probability rankings
+- **Medical Recommendations**: Evidence-based precautions and specialist suggestions
 
-## Technologies Used
+### 👤 Patient Portal
+- **Secure Authentication**: Patient login and registration system
+- **Personal Dashboard**: Centralized health management interface
+- **Medical History**: Track and manage health records
+- **Appointment Booking**: Schedule consultations with healthcare providers
 
-- **HTML5**: Semantic structure for better accessibility and SEO.
-- **CSS3**: Custom styling with responsive layouts (Flexbox/Grid) and animations.
-- **JavaScript**: Interactive elements and logic for the user interface.
+### 🎨 User Experience
+- **Responsive Design**: Mobile-first, modern interface
+- **Real-time Processing**: Instant health assessments
+- **Professional UI/UX**: Clean, medical-focused design with smooth animations
 
-## Getting Started
+## 🏗️ Project Structure
 
-To get a local copy of the project up and running, follow these steps:
+```
+HealLink/
+├── public/
+│   ├── index.html          # Main frontend page
+│   ├── style.css           # Responsive styling
+│   └── script.js           # Frontend interactions
+├── views/
+│   ├── login.html          # Patient authentication
+│   └── portal.html         # Patient dashboard
+├── mlmodel/
+│   ├── api.py              # FastAPI ML server
+│   ├── heallink_model.onnx # Trained ONNX model
+│   ├── symptom_encoder.pkl # Feature encoders
+│   ├── disease_encoder.pkl
+│   └── data/               # Medical datasets
+├── server.js               # Node.js backend server
+├── package.json            # Dependencies
+├── requirements.txt        # Python ML dependencies
+├── LICENSE                 # MIT License
+└── README.md              # This file
+```
+## ⚡ Quick Start
 
 ### Prerequisites
+- Node.js (v14 or higher) 
+- Python (3.8+) for ML model
 
-- A modern web browser (Chrome, Firefox, Safari, Edge).
-- A code editor (VS Code recommended) if you plan to modify the code.
+### 1. Install Dependencies
+```bash
+# Node.js backend dependencies
+npm install
 
-### Installation
+# Python ML dependencies  
+pip install -r requirements.txt
+```
 
-1.  **Clone the repository**:
-    ```bash
-    git clone https://github.com/your-username/HealLink.git
-    ```
-2.  **Navigate to the project directory**:
-    ```bash
-    cd HealLink
-    ```
-3.  **Open the project**:
-    - Simply open `index.html` in your web browser.
-    - OR use a live server extension in your code editor for a better development experience.
+### 2. Start the Services
+```bash
+# Start Patient Portal Server
+npm start
 
-## Usage
+# Start ML Model API (in separate terminal)
+cd mlmodel && python api.py
 
-- **Navigation**: Use the navigation bar to jump to Services, About Us, Specialists, or Stories.
-- **Patient Portal**: Click "Patient Portal" to access personal health data (demo link).
-- **Book Appointment**: Browse specialists and click to book a consultation.
+# Serve Frontend (in separate terminal)
+python -m http.server 3000
+```
 
-## Contributing
+### 3. Access the Application
+- **Main Interface**: `http://localhost:3000/public/`
+- **Patient Portal**: `http://localhost:3000/login`
+- **ML API**: `http://localhost:8001/predict`
 
-We welcome contributions to make HealLink even better! Here's how you can help:
+## 🔧 API Endpoints
 
-1.  **Fork the Project**
-2.  **Create your Feature Branch** (`git checkout -b feature/AmazingFeature`)
-3.  **Commit your Changes** (`git commit -m 'Add some AmazingFeature'`)
-4.  **Push to the Branch** (`git push origin feature/AmazingFeature`)
-5.  **Open a Pull Request**
+### 🤖 ML Disease Prediction
+**POST** `/predict`
 
-Please ensure your code follows the existing style and includes comments where necessary.
+**Request:**
+```json
+{
+  "symptoms": ["fever", "cough", "headache"]
+}
+```
 
-## License
+**Response:**
+```json
+{
+  "Predicted Disease": "common cold",
+  "Risk Level": "Low",
+  "Confidence": 0.92,
+  "Severity Score": 4,
+  "Description": "Common viral infection...",
+  "Precautions": ["Rest", "Stay hydrated", "Monitor temperature"],
+  "Top_3": [["common cold", 0.92], ["flu", 0.06], ["pneumonia", 0.02]]
+}
+```
 
-Distributed under the MIT License. See `LICENSE` for more information.
+### 👤 Patient Authentication
+**POST** `/login` - User authentication
+**POST** `/register` - New patient registration
 
-## Contact
+## 🎨 Technology Stack
 
-HealLink Support - support@heallink.com
-Project Link: [https://github.com/your-username/HealLink](https://github.com/your-username/HealLink)
+**Frontend:**
+- HTML5, CSS3, Vanilla JavaScript
+- Responsive design (mobile-first)
+- Modern UI/UX with animations
+
+**Backend Services:**
+- **Node.js + Express.js**: Patient portal and authentication
+- **FastAPI + Python**: ML model serving
+- **ONNX Runtime**: High-performance ML inference
+
+**Machine Learning:**
+- **ONNX Model**: Trained disease prediction model
+- **Scikit-learn**: Feature preprocessing
+- **FuzzyWuzzy**: Intelligent symptom matching
+- **Medical Datasets**: 40+ diseases, 130+ symptoms
+
+## 🏥 AI Health Assessment
+
+The ML model provides:
+- **Disease Prediction**: 40+ medical conditions
+- **Confidence Scoring**: Probability-based predictions
+- **Risk Stratification**: Low/Medium/High severity levels
+- **Symptom Intelligence**: Natural language processing
+- **Medical Guidance**: Evidence-based recommendations
+
+## 🔒 Security & Disclaimer
+
+⚠️ **IMPORTANT**: This application is for educational/demonstration purposes only. The AI predictions and health assessments are NOT medical diagnoses and should not replace professional medical advice.
+
+**Security Features:**
+- Secure patient authentication
+- Encrypted data transmission
+- Privacy-compliant design
+
+## 📦 Installation & Development
+
+### Local Development Setup
+1. **Clone Repository**:
+   ```bash
+   git clone https://github.com/Atharva2093/HealLink.git
+   cd HealLink
+   ```
+
+2. **Install Dependencies**:
+   ```bash
+   npm install
+   pip install -r requirements.txt
+   ```
+
+3. **Development Servers**:
+   ```bash
+   # Patient Portal (Port 3000)
+   npm run dev
+   
+   # ML API (Port 8001)
+   cd mlmodel && python api.py
+   ```
+
+## 🤝 Contributing
+
+We welcome contributions! Please follow these steps:
+
+1. Fork the Project
+2. Create Feature Branch (`git checkout -b feature/AmazingFeature`)
+3. Commit Changes (`git commit -m 'Add AmazingFeature'`)
+4. Push to Branch (`git push origin feature/AmazingFeature`)
+5. Open Pull Request
+
+## 📄 License
+
+MIT License - see [LICENSE](LICENSE) file for details.
+
+## 👨‍💻 Authors
+
+- Ankush Khakale ([@Atharva2093](https://github.com/Atharva2093))
+- HealLink Development Team
+
+## 📞 Support
+
+- **Issues**: [GitHub Issues](https://github.com/Atharva2093/HealLink/issues)
+- **Email**: support@heallink.com
+- **Documentation**: [Project Wiki](https://github.com/Atharva2093/HealLink/wiki)
